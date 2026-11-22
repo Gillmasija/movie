@@ -18,6 +18,15 @@ function App() {
     setLoading(true);
     setError("");
 
+    if (!API_KEY) {
+      setError(
+        "TMDB API key is missing. Add VITE_TMDB_API_KEY to your .env file."
+      );
+      setMovies([]);
+      setLoading(false);
+      return;
+    }
+
     const endpoint = query.trim()
       ? "/search/movie"
       : "/movie/popular";
@@ -55,6 +64,8 @@ function App() {
 
   // Load popular movies when the page opens
   useEffect(() => {
+    // This request intentionally initializes component state from the API.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     fetchMovies();
   }, []);
 
